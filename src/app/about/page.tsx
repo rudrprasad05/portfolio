@@ -1,15 +1,17 @@
 import FullWidthContainer from "@/components/global/FullWidthContainer";
 import PaddedContainer from "@/components/global/PaddedContainer";
-import React from "react";
+import { getSiteSettings } from "@/lib/content/settings";
 
-const page = () => {
+const page = async () => {
+  const site = await getSiteSettings();
+
   return (
     <PaddedContainer>
       <FullWidthContainer>
         <div className="flex flex-col gap-2">
-          <h1 className="text-5xl">About</h1>
+          <h1 className="text-5xl">{site.aboutPageTitle}</h1>
           <p className="text-lg text-muted-foreground/90">
-            A detailed look into my employment history
+            {site.aboutPageDescription}
           </p>
         </div>
       </FullWidthContainer>

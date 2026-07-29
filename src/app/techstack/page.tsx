@@ -1,24 +1,28 @@
 import FullWidthContainer from "@/components/global/FullWidthContainer";
 import PaddedContainer from "@/components/global/PaddedContainer";
 import TechCard from "@/components/techstack/TechCard";
-import { TECH_STACK } from "@/data";
-import React from "react";
+import { getSiteSettings } from "@/lib/content/settings";
+import { getFeaturedTechStackItems } from "@/lib/content/tech-stack";
 
-const Page = () => {
+const Page = async () => {
+  const [site, techStack] = await Promise.all([
+    getSiteSettings(),
+    getFeaturedTechStackItems(),
+  ]);
+
   return (
     <PaddedContainer>
       <FullWidthContainer>
         <div className="my-2">
-          <h2 className="">Tech Stack</h2>
+          <h2 className="">{site.techStackPageTitle}</h2>
           <p className="text-muted-foreground/70">
-            The frameworks, languages, cloud services and so much more I use on
-            a regular basis
+            {site.techStackPageDescription}
           </p>
         </div>
 
         <div className="grid grid-cols-2 gap-6 ">
-          {TECH_STACK.map((d, i) => (
-            <TechCard key={i} {...d} />
+          {techStack.map((d) => (
+            <TechCard key={d.slug} {...d} />
           ))}
         </div>
       </FullWidthContainer>

@@ -12,24 +12,40 @@ import { useState } from "react";
 import { FaGithub } from "react-icons/fa";
 
 import { toast } from "sonner";
+import type { ProfileSettings, SocialLink } from "@/types/content";
 import FullWidthContainer from "../global/FullWidthContainer";
 
-export default function Header() {
+export default function Header({
+  profile,
+  socials,
+}: {
+  profile: ProfileSettings;
+  socials: SocialLink[];
+}) {
   return (
     <FullWidthContainer>
       <div className="flex flex-col gap-2">
-        <h1 className="text-5xl">Hi, Im Rudr</h1>
+        <h1 className="text-5xl">{profile.heroGreeting}</h1>
         <h1 className="text-4xl">
-          A <span className="text-muted-foreground">Software</span> Developer
+          {profile.heroPrefix}{" "}
+          <span className="text-muted-foreground">{profile.heroHighlight}</span>{" "}
+          {profile.heroSuffix}
         </h1>
       </div>
-      {false && <Links />}
+      {false && <Links profile={profile} socials={socials} />}
     </FullWidthContainer>
   );
 }
 
-const Links = () => {
-  const [text, setText] = useState("rudrprasad@yahoo.com");
+const Links = ({
+  profile,
+  socials,
+}: {
+  profile: ProfileSettings;
+  socials: SocialLink[];
+}) => {
+  const github = socials.find((social) => social.platform === "github");
+  const [text, setText] = useState(profile.email || "");
   const [copied, setCopied] = useState(false);
   const handleCopy = async () => {
     try {
@@ -45,15 +61,17 @@ const Links = () => {
     <div className="mt-6 text-muted-foreground">
       <div className="flex items-center gap-2">
         <MapPin className="w-4 h-4" />
-        <div>Fiji 🇫🇯</div>
+        <div>{profile.location}</div>
       </div>
       <div className="flex items-center gap-2">
         <FaGithub className="w-4 h-4" />
-        <div>rudrprasad05</div>
+        <div>{github?.label || "Github"}</div>
         <div>
-          <Link target="_blank" href={"https://github.com/rudrprasad05"}>
-            <SquareArrowOutUpRight className="cursor-pointer w-4 h-4" />
-          </Link>
+          {github && (
+            <Link target="_blank" href={github.url}>
+              <SquareArrowOutUpRight className="cursor-pointer w-4 h-4" />
+            </Link>
+          )}
         </div>
       </div>
       <div className="flex items-center gap-2">

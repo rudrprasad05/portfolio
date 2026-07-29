@@ -1,10 +1,19 @@
-import { JOBS_DATA } from "@/data";
-import { TJobData } from "@/types";
+import type { ExperienceCardContent } from "@/types/content";
 import clsx from "clsx";
 import { Clock, MapPin } from "lucide-react";
 
-const JobsSection = (props: TJobData) => {
-  const { startDate, describtion, jobTitle, location, endDate, time } = props;
+const JobsSection = (props: ExperienceCardContent) => {
+  const {
+    startDate,
+    summary,
+    role,
+    location,
+    endDate,
+    duration,
+    durationType,
+    isLast,
+  } = props;
+
   return (
     <>
       <div className="grid place-content-start grid-cols-12 gap-4 items-center min-h-[200px]">
@@ -29,7 +38,7 @@ const JobsSection = (props: TJobData) => {
 
         <div className="col-span-9 min-h-[200px]">
           <div className="mb-3 flex flex-col gap-1">
-            <div className="text-xl font-bold">{jobTitle}</div>
+            <div className="text-xl font-bold">{role}</div>
             <div className=" text-muted-foreground/70 text-sm flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4" />
@@ -38,22 +47,20 @@ const JobsSection = (props: TJobData) => {
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4" />
                 <div className="flex items-center gap-2">
-                  <span>{time.duration}</span>
-                  <span>{time.type.toLowerCase()}</span>
+                  <span>{duration}</span>
+                  <span>{durationType.toLowerCase()}</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="text-justify text-primary/90">{describtion}</div>
+          <div className="text-justify text-primary/90">{summary}</div>
         </div>
       </div>
       <div
         className={clsx(
           "grid place-content-start grid-cols-12 gap-4 items-center ",
-          JOBS_DATA[JOBS_DATA.length - 1]?.startDate == startDate
-            ? "hidden"
-            : "grid"
+          isLast ? "hidden" : "grid",
         )}
       >
         <div className="col-span-2"></div>

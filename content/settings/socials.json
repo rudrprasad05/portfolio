@@ -1,0 +1,36 @@
+{
+  "links": [
+    {
+      "platform": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/not_rudr",
+      "icon": "instagram",
+      "sortOrder": 1,
+      "visible": true
+    },
+    {
+      "platform": "linkedin",
+      "label": "Linkdin",
+      "url": "https://www.linkedin.com/in/rudr-prasad",
+      "icon": "linkedin",
+      "sortOrder": 2,
+      "visible": true
+    },
+    {
+      "platform": "github",
+      "label": "Github",
+      "url": "https://github.com/rudrprasad05",
+      "icon": "github",
+      "sortOrder": 3,
+      "visible": true
+    },
+    {
+      "platform": "email",
+      "label": "Send me an email",
+      "url": "mailto:rudrprasad@yahoo.com",
+      "icon": "mail",
+      "sortOrder": 4,
+      "visible": false
+    }
+  ]
+}

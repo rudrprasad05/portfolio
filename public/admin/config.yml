@@ -1,0 +1,605 @@
+backend:
+  name: git-gateway
+
+local_backend: true
+
+media_folder: public/uploads
+public_folder: /uploads
+
+publish_mode: simple
+
+slug:
+  encoding: unicode
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: content/projects
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    media_folder: public/uploads/projects
+    public_folder: /uploads/projects
+    summary: "{{title}} - {{status}}"
+    sortable_fields: ["title", "status", "sortOrder", "updatedAt"]
+    view_filters:
+      - label: Featured
+        field: featured
+        pattern: true
+      - label: Published
+        field: published
+        pattern: true
+      - label: In Development
+        field: status
+        pattern: in-development
+    fields:
+      - { label: Title, name: title, widget: string, required: true }
+      - label: Summary
+        name: summary
+        widget: text
+        required: true
+      - label: Status
+        name: status
+        widget: select
+        default: completed
+        options:
+          - { label: Completed, value: completed }
+          - { label: In Development, value: in-development }
+          - { label: Maintained, value: maintained }
+          - { label: Archived, value: archived }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Published, name: published, widget: boolean, default: true }
+      - {
+          label: Display Order,
+          name: sortOrder,
+          widget: number,
+          value_type: int,
+          default: 0,
+        }
+      - {
+          label: Start Date,
+          name: startDate,
+          widget: string,
+          required: false,
+          hint: "Use YYYY-MM, YYYY-MM-DD, or the existing display format.",
+        }
+      - {
+          label: Completion Date,
+          name: completionDate,
+          widget: string,
+          required: false,
+        }
+      - label: Technologies
+        name: technologies
+        widget: list
+        allow_add: true
+        field: { label: Technology, name: technology, widget: string }
+      - { label: Cover Image, name: coverImage, widget: image, required: false }
+      - { label: GitHub URL, name: githubUrl, widget: string, required: false }
+      - { label: Live URL, name: liveUrl, widget: string, required: false }
+      - { label: Category, name: category, widget: string, required: false }
+      - {
+          label: Project Type,
+          name: projectType,
+          widget: string,
+          required: false,
+        }
+      - { label: Badge, name: badge, widget: string, required: false }
+      - { label: Highlight, name: highlight, widget: string, required: false }
+      - { label: Icon Key, name: icon, widget: string, required: false }
+      - label: Gallery
+        name: gallery
+        widget: list
+        required: false
+        field: { label: Image, name: image, widget: image }
+      - {
+          label: Created At,
+          name: createdAt,
+          widget: string,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+          format: YYYY-MM-DD,
+        }
+      - {
+          label: Updated At,
+          name: updatedAt,
+          widget: string,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+          format: YYYY-MM-DD,
+        }
+      - { label: Project Content, name: body, widget: markdown, required: true }
+
+  - name: experience
+    label: Experience
+    label_singular: Experience Entry
+    folder: content/experience
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    media_folder: public/uploads/experience
+    public_folder: /uploads/experience
+    summary: "{{role}} - {{organization}}"
+    sortable_fields: ["role", "organization", "sortOrder", "startDate"]
+    fields:
+      - { label: Role, name: role, widget: string, required: true }
+      - {
+          label: Organization,
+          name: organization,
+          widget: string,
+          required: true,
+        }
+      - { label: Location, name: location, widget: string, required: true }
+      - {
+          label: Experience Type,
+          name: experienceType,
+          widget: string,
+          required: false,
+        }
+      - { label: Start Date, name: startDate, widget: string, required: true }
+      - { label: End Date, name: endDate, widget: string, required: true }
+      - {
+          label: Current Position,
+          name: current,
+          widget: boolean,
+          default: false,
+        }
+      - { label: Summary, name: summary, widget: text, required: true }
+      - label: Technologies
+        name: technologies
+        widget: list
+        allow_add: true
+        field: { label: Technology, name: technology, widget: string }
+      - label: Highlights
+        name: highlights
+        widget: list
+        required: false
+        field: { label: Highlight, name: highlight, widget: string }
+      - { label: Logo, name: logo, widget: image, required: false }
+      - {
+          label: Duration,
+          name: duration,
+          widget: number,
+          value_type: float,
+          default: 0,
+        }
+      - label: Duration Type
+        name: durationType
+        widget: select
+        default: MONTHS
+        options:
+          - { label: Years, value: YEARS }
+          - { label: Months, value: MONTHS }
+      - {
+          label: Display Order,
+          name: sortOrder,
+          widget: number,
+          value_type: int,
+          default: 0,
+        }
+      - { label: Published, name: published, widget: boolean, default: true }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Details, name: body, widget: markdown, required: false }
+
+  - name: reads
+    label: Reads
+    label_singular: Read
+    folder: content/reads
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    media_folder: public/uploads/reads
+    public_folder: /uploads/reads
+    summary: "{{title}}"
+    sortable_fields: ["title", "sortOrder", "publishedAt", "updatedAt"]
+    fields:
+      - { label: Title, name: title, widget: string, required: true }
+      - { label: Excerpt, name: excerpt, widget: text, required: true }
+      - { label: Published, name: published, widget: boolean, default: true }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - {
+          label: Display Order,
+          name: sortOrder,
+          widget: number,
+          value_type: int,
+          default: 0,
+        }
+      - {
+          label: Published At,
+          name: publishedAt,
+          widget: datetime,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+          format: YYYY-MM-DD,
+        }
+      - {
+          label: Updated At,
+          name: updatedAt,
+          widget: datetime,
+          required: false,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+          format: YYYY-MM-DD,
+        }
+      - { label: Category, name: category, widget: string, required: false }
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        field: { label: Tag, name: tag, widget: string }
+      - { label: Cover Image, name: coverImage, widget: image, required: false }
+      - {
+          label: External URL,
+          name: externalUrl,
+          widget: string,
+          required: false,
+        }
+      - {
+          label: Reading Time,
+          name: readingTime,
+          widget: number,
+          value_type: int,
+          required: false,
+        }
+      - { label: Author, name: author, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown, required: false }
+
+  - name: tech_stack
+    label: Tech Stack
+    label_singular: Technology
+    folder: content/tech-stack
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    media_folder: public/uploads/tech-stack
+    public_folder: /uploads/tech-stack
+    summary: "{{name}} - {{category}}"
+    sortable_fields: ["name", "category", "sortOrder"]
+    fields:
+      - { label: Name, name: name, widget: string, required: true }
+      - { label: Category, name: category, widget: string, required: true }
+      - {
+          label: Icon Key,
+          name: icon,
+          widget: string,
+          default: fallback,
+          required: true,
+        }
+      - { label: Description, name: description, widget: text, required: true }
+      - {
+          label: Website URL,
+          name: websiteUrl,
+          widget: string,
+          required: false,
+        }
+      - {
+          label: Years Used,
+          name: yearsUsed,
+          widget: number,
+          value_type: float,
+          required: false,
+        }
+      - { label: Level, name: level, widget: string, required: false }
+      - { label: Color, name: color, widget: string, required: false }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Published, name: published, widget: boolean, default: true }
+      - {
+          label: Display Order,
+          name: sortOrder,
+          widget: number,
+          value_type: int,
+          default: 0,
+        }
+      - { label: Details, name: body, widget: markdown, required: false }
+
+  - name: categories
+    label: Categories
+    label_singular: Category
+    folder: content/categories
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{name}}"
+    sortable_fields: ["name", "sortOrder"]
+    fields:
+      - { label: Name, name: name, widget: string, required: true }
+      - { label: Description, name: description, widget: text, required: false }
+      - { label: Icon Key, name: icon, widget: string, required: false }
+      - { label: Color, name: color, widget: string, required: false }
+      - { label: Published, name: published, widget: boolean, default: true }
+      - {
+          label: Display Order,
+          name: sortOrder,
+          widget: number,
+          value_type: int,
+          default: 0,
+        }
+      - { label: Body, name: body, widget: markdown, required: false }
+
+  - name: settings
+    label: Settings
+    files:
+      - name: site
+        label: Site Settings
+        file: content/settings/site.json
+        format: json
+        fields:
+          - {
+              label: Site Title,
+              name: siteTitle,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Site Description,
+              name: siteDescription,
+              widget: text,
+              required: true,
+            }
+          - {
+              label: Default Meta Title,
+              name: defaultMetaTitle,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Default Meta Description,
+              name: defaultMetaDescription,
+              widget: text,
+              required: true,
+            }
+          - { label: Site URL, name: siteUrl, widget: string, required: false }
+          - {
+              label: Copyright Text,
+              name: copyrightText,
+              widget: string,
+              required: false,
+            }
+          - {
+              label: Available For Work,
+              name: availableForWork,
+              widget: boolean,
+              default: false,
+            }
+          - {
+              label: Featured Project Count,
+              name: featuredProjectCount,
+              widget: number,
+              value_type: int,
+              required: false,
+            }
+          - {
+              label: Featured Read Count,
+              name: featuredReadCount,
+              widget: number,
+              value_type: int,
+              required: false,
+            }
+          - {
+              label: Home Projects Title,
+              name: homeProjectsTitle,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Home Projects Description,
+              name: homeProjectsDescription,
+              widget: text,
+              required: true,
+            }
+          - {
+              label: Home Experience Title,
+              name: homeExperienceTitle,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Home Experience Description,
+              name: homeExperienceDescription,
+              widget: text,
+              required: true,
+            }
+          - {
+              label: Home Tech Stack Title,
+              name: homeTechStackTitle,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Home Tech Stack Description,
+              name: homeTechStackDescription,
+              widget: text,
+              required: true,
+            }
+          - {
+              label: Projects Page Title,
+              name: projectsPageTitle,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Projects Page Description,
+              name: projectsPageDescription,
+              widget: text,
+              required: true,
+            }
+          - {
+              label: Experience Page Title,
+              name: experiencePageTitle,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Experience Page Description,
+              name: experiencePageDescription,
+              widget: text,
+              required: true,
+            }
+          - {
+              label: Tech Stack Page Title,
+              name: techStackPageTitle,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Tech Stack Page Description,
+              name: techStackPageDescription,
+              widget: text,
+              required: true,
+            }
+          - {
+              label: Reads Page Title,
+              name: readsPageTitle,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Reads Page Description,
+              name: readsPageDescription,
+              widget: text,
+              required: true,
+            }
+          - {
+              label: Devlog Page Title,
+              name: devlogPageTitle,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Devlog Page Description,
+              name: devlogPageDescription,
+              widget: text,
+              required: true,
+            }
+          - {
+              label: About Page Title,
+              name: aboutPageTitle,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: About Page Description,
+              name: aboutPageDescription,
+              widget: text,
+              required: true,
+            }
+          - {
+              label: Resume Page Title,
+              name: resumePageTitle,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Resume Page Description,
+              name: resumePageDescription,
+              widget: text,
+              required: true,
+            }
+      - name: profile
+        label: Profile Settings
+        file: content/settings/profile.json
+        format: json
+        media_folder: public/uploads/profile
+        public_folder: /uploads/profile
+        fields:
+          - { label: Name, name: name, widget: string, required: true }
+          - { label: Headline, name: headline, widget: string, required: true }
+          - { label: Short Bio, name: shortBio, widget: text, required: true }
+          - {
+              label: Full Bio,
+              name: fullBio,
+              widget: markdown,
+              required: false,
+            }
+          - { label: Location, name: location, widget: string, required: true }
+          - { label: Email, name: email, widget: string, required: false }
+          - {
+              label: Profile Image,
+              name: profileImage,
+              widget: image,
+              required: true,
+            }
+          - {
+              label: Resume URL,
+              name: resumeUrl,
+              widget: string,
+              required: false,
+            }
+          - {
+              label: Availability Text,
+              name: availabilityText,
+              widget: string,
+              required: false,
+            }
+          - {
+              label: Hero Greeting,
+              name: heroGreeting,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Hero Prefix,
+              name: heroPrefix,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Hero Highlight,
+              name: heroHighlight,
+              widget: string,
+              required: true,
+            }
+          - {
+              label: Hero Suffix,
+              name: heroSuffix,
+              widget: string,
+              required: true,
+            }
+      - name: socials
+        label: Social Links
+        file: content/settings/socials.json
+        format: json
+        fields:
+          - label: Links
+            name: links
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - {
+                  label: Platform,
+                  name: platform,
+                  widget: string,
+                  required: true,
+                }
+              - { label: Label, name: label, widget: string, required: true }
+              - { label: URL, name: url, widget: string, required: true }
+              - { label: Icon Key, name: icon, widget: string, required: true }
+              - {
+                  label: Display Order,
+                  name: sortOrder,
+                  widget: number,
+                  value_type: int,
+                  default: 0,
+                }
+              - {
+                  label: Visible,
+                  name: visible,
+                  widget: boolean,
+                  default: true,
+                }
