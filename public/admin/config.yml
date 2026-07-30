@@ -26,7 +26,7 @@ collections:
     media_folder: public/uploads/projects
     public_folder: /uploads/projects
     summary: "{{title}} - {{status}}"
-    sortable_fields: ["title", "status", "sortOrder", "updatedAt"]
+    sortable_fields: ["title", "status", "sortOrder"]
     view_filters:
       - label: Featured
         field: featured
@@ -97,24 +97,6 @@ collections:
         widget: list
         required: false
         field: { label: Image, name: image, widget: image }
-      - {
-          label: Created At,
-          name: createdAt,
-          widget: string,
-          required: false,
-          date_format: YYYY-MM-DD,
-          time_format: false,
-          format: YYYY-MM-DD,
-        }
-      - {
-          label: Updated At,
-          name: updatedAt,
-          widget: string,
-          required: false,
-          date_format: YYYY-MM-DD,
-          time_format: false,
-          format: YYYY-MM-DD,
-        }
       - { label: Project Content, name: body, widget: markdown, required: true }
 
   - name: experience
@@ -202,7 +184,7 @@ collections:
     media_folder: public/uploads/reads
     public_folder: /uploads/reads
     summary: "{{title}}"
-    sortable_fields: ["title", "sortOrder", "publishedAt", "updatedAt"]
+    sortable_fields: ["title", "sortOrder", "publishedAt"]
     fields:
       - { label: Title, name: title, widget: string, required: true }
       - { label: Excerpt, name: excerpt, widget: text, required: true }
@@ -218,15 +200,6 @@ collections:
       - {
           label: Published At,
           name: publishedAt,
-          widget: datetime,
-          required: false,
-          date_format: YYYY-MM-DD,
-          time_format: false,
-          format: YYYY-MM-DD,
-        }
-      - {
-          label: Updated At,
-          name: updatedAt,
           widget: datetime,
           required: false,
           date_format: YYYY-MM-DD,

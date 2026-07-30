@@ -7,32 +7,29 @@ import {
   listMarkdownFiles,
   optionalStringSchema,
   optionalUrlSchema,
-  READS_DIRECTORY,
   readMarkdownFile,
+  READS_DIRECTORY,
   sortByOrderThenName,
 } from "./utils";
 
 type ReadFrontmatter = Omit<Read, "slug" | "content">;
 
-const readFrontmatterSchema: z.ZodType<
-  ReadFrontmatter,
-  z.ZodTypeDef,
-  unknown
-> = z.object({
-  title: z.string().trim().min(1),
-  excerpt: z.string().trim().min(1),
-  published: z.boolean().default(true),
-  featured: z.boolean().default(false),
-  sortOrder: z.coerce.number().int().default(0),
-  publishedAt: optionalStringSchema,
-  updatedAt: optionalStringSchema,
-  category: optionalStringSchema,
-  tags: z.array(z.string()).default([]),
-  coverImage: optionalStringSchema,
-  externalUrl: optionalUrlSchema,
-  readingTime: z.coerce.number().int().positive().optional(),
-  author: optionalStringSchema,
-});
+const readFrontmatterSchema: z.ZodType<ReadFrontmatter, z.ZodTypeDef, unknown> =
+  z.object({
+    title: z.string().trim().min(1),
+    excerpt: z.string().trim().min(1),
+    published: z.boolean().default(true),
+    featured: z.boolean().default(false),
+    sortOrder: z.coerce.number().int().default(0),
+    publishedAt: optionalStringSchema,
+
+    category: optionalStringSchema,
+    tags: z.array(z.string()).default([]),
+    coverImage: optionalStringSchema,
+    externalUrl: optionalUrlSchema,
+    readingTime: z.coerce.number().int().positive().optional(),
+    author: optionalStringSchema,
+  });
 
 async function parseRead(filename: string): Promise<Read> {
   const { slug, frontmatter, body } = await readMarkdownFile(

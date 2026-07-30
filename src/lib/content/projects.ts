@@ -2,7 +2,11 @@ import path from "node:path";
 
 import { z } from "zod";
 
-import type { Project, ProjectCardContent, ProjectFrontmatter } from "@/types/content";
+import type {
+  Project,
+  ProjectCardContent,
+  ProjectFrontmatter,
+} from "@/types/content";
 
 import { getTechnologyReferences } from "./tech-stack";
 import {
@@ -51,9 +55,6 @@ const projectFrontmatterSchema: z.ZodType<
   highlight: optionalStringSchema,
   icon: optionalStringSchema,
   gallery: z.array(z.string()).default([]),
-
-  createdAt: z.string().optional(),
-  updatedAt: z.string().optional(),
 });
 
 async function parseProject(filename: string): Promise<Project> {

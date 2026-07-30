@@ -32,9 +32,6 @@ export interface Project {
   highlight?: string;
   icon?: string;
   gallery: string[];
-
-  createdAt?: string;
-  updatedAt?: string;
 }
 
 export interface ProjectFrontmatter {
@@ -61,9 +58,6 @@ export interface ProjectFrontmatter {
   highlight?: string;
   icon?: string;
   gallery: string[];
-
-  createdAt?: string;
-  updatedAt?: string;
 }
 
 export interface Experience {
@@ -96,7 +90,7 @@ export interface Read {
   featured: boolean;
   sortOrder: number;
   publishedAt?: string;
-  updatedAt?: string;
+
   category?: string;
   tags: string[];
   coverImage?: string;

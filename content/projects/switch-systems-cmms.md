@@ -15,8 +15,6 @@ technologies:
 coverImage: /uploads/projects/screenshot-from-2026-07-24-11-30-55.png
 githubUrl: ""
 liveUrl: ""
-createdAt: 2026-06-18
-updatedAt: 2026-07-24
 ---
 
 The Switch Systems CMMS is a multi-tenant maintenance management
