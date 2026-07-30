@@ -1,11 +1,11 @@
 import FullWidthContainer from "@/components/global/FullWidthContainer";
 import PaddedContainer from "@/components/global/PaddedContainer";
-import { getAllReads } from "@/lib/content/reads";
+import { getReadCards } from "@/lib/content/reads";
 import { getSiteSettings } from "@/lib/content/settings";
-import Link from "next/link";
+import ReadCard from "./ReadCard";
 
 const page = async () => {
-  const [site, reads] = await Promise.all([getSiteSettings(), getAllReads()]);
+  const [site, reads] = await Promise.all([getSiteSettings(), getReadCards()]);
 
   return (
     <PaddedContainer>
@@ -17,24 +17,13 @@ const page = async () => {
           </p>
         </div>
         <div className="mt-12">
-          {reads.map((read) => {
-            const content = (
-              <div className="mb-8 pb-8 border-b border-muted-foreground/20">
-                <div className="text-xl">{read.title}</div>
-                <div className="mt-3 text-muted-foreground/70">
-                  {read.excerpt}
-                </div>
-              </div>
-            );
-
-            return read.externalUrl ? (
-              <Link key={read.slug} href={read.externalUrl} target="_blank">
-                {content}
-              </Link>
-            ) : (
-              <div key={read.slug}>{content}</div>
-            );
-          })}
+          {reads.length > 0 ? (
+            reads.map((read) => <ReadCard key={read.slug} {...read} />)
+          ) : (
+            <p className="text-muted-foreground/70">
+              No reads have been published yet.
+            </p>
+          )}
         </div>
       </FullWidthContainer>
     </PaddedContainer>

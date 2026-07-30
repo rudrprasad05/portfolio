@@ -10,7 +10,7 @@ technologies:
   - React
   - Go
   - Docker
-coverImage: https://mctechfiji.s3.us-east-1.amazonaws.com/devlog/devlog2.png
+coverImage: /uploads/screenshot-from-2026-07-28-13-09-55.png
 githubUrl: https://github.com/rudrprasad05/docker-manager
 liveUrl: https://github.com/rudrprasad05/docker-manager
 ---

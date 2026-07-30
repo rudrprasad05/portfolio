@@ -99,6 +99,8 @@ export interface Read {
   author?: string;
 }
 
+export type ReadCardContent = Omit<Read, "content">;
+
 export interface TechStackItem {
   slug: string;
   name: string;

@@ -1,14 +1,18 @@
+import path from "node:path";
+
 import { z } from "zod";
 
-import type { Read } from "@/types/content";
+import type { Read, ReadCardContent } from "@/types/content";
 
 import {
   filterPublished,
+  isEnoentError,
   listMarkdownFiles,
   optionalStringSchema,
   optionalUrlSchema,
   readMarkdownFile,
   READS_DIRECTORY,
+  slugToFilename,
   sortByOrderThenName,
 } from "./utils";
 
@@ -64,4 +68,36 @@ export async function getFeaturedReads(): Promise<Read[]> {
   const reads = await getAllReads();
 
   return reads.filter((read) => read.featured);
+}
+
+export async function getReadBySlug(slug: string): Promise<Read | null> {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    return null;
+  }
+
+  const filepath = path.join(READS_DIRECTORY, slugToFilename(slug));
+
+  try {
+    const read = await parseRead(path.basename(filepath));
+
+    return read.published ? read : null;
+  } catch (error) {
+    if (isEnoentError(error)) {
+      return null;
+    }
+
+    throw error;
+  }
+}
+
+export async function getReadSlugs(): Promise<string[]> {
+  const reads = await getAllReads();
+
+  return reads.map((read) => read.slug);
+}
+
+export async function getReadCards(): Promise<ReadCardContent[]> {
+  const reads = await getAllReads();
+
+  return reads.map(({ content, ...read }) => read);
 }

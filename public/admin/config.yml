@@ -3,8 +3,8 @@ backend:
 
 local_backend: true
 
-media_folder: public/uploads
-public_folder: /uploads
+media_folder: "public/uploads"
+public_folder: "/uploads"
 
 publish_mode: simple
 
@@ -23,8 +23,6 @@ collections:
     extension: md
     format: frontmatter
     slug: "{{slug}}"
-    media_folder: public/uploads/projects
-    public_folder: /uploads/projects
     summary: "{{title}} - {{status}}"
     sortable_fields: ["title", "status", "sortOrder"]
     view_filters:
@@ -108,8 +106,6 @@ collections:
     extension: md
     format: frontmatter
     slug: "{{slug}}"
-    media_folder: public/uploads/experience
-    public_folder: /uploads/experience
     summary: "{{role}} - {{organization}}"
     sortable_fields: ["role", "organization", "sortOrder", "startDate"]
     fields:
@@ -181,8 +177,6 @@ collections:
     extension: md
     format: frontmatter
     slug: "{{slug}}"
-    media_folder: public/uploads/reads
-    public_folder: /uploads/reads
     summary: "{{title}}"
     sortable_fields: ["title", "sortOrder", "publishedAt"]
     fields:
@@ -238,8 +232,6 @@ collections:
     extension: md
     format: frontmatter
     slug: "{{slug}}"
-    media_folder: public/uploads/tech-stack
-    public_folder: /uploads/tech-stack
     summary: "{{name}} - {{category}}"
     sortable_fields: ["name", "category", "sortOrder"]
     fields:
@@ -488,8 +480,6 @@ collections:
         label: Profile Settings
         file: content/settings/profile.json
         format: json
-        media_folder: public/uploads/profile
-        public_folder: /uploads/profile
         fields:
           - { label: Name, name: name, widget: string, required: true }
           - { label: Headline, name: headline, widget: string, required: true }
