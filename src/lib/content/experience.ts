@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isValid, parse } from "date-fns";
 
 import type { Experience, ExperienceCardContent } from "@/types/content";
 
@@ -9,7 +10,6 @@ import {
   listMarkdownFiles,
   optionalStringSchema,
   readMarkdownFile,
-  sortByOrderThenName,
 } from "./utils";
 
 const durationTypeSchema = z.enum(["YEARS", "MONTHS"]);
@@ -54,6 +54,79 @@ async function parseExperience(filename: string): Promise<Experience> {
   };
 }
 
+function isCurrentExperience(item: Experience): boolean {
+  const endDate = item.endDate.trim().toLowerCase();
+
+  return (
+    item.current ||
+    endDate === "" ||
+    endDate === "present" ||
+    endDate === "current" ||
+    endDate === "now"
+  );
+}
+
+function parseExperienceDate(value: string): number {
+  const trimmed = value.trim();
+  const numericDate = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(trimmed);
+
+  if (numericDate) {
+    const [, year, month, day = "1"] = numericDate;
+    return Date.UTC(Number(year), Number(month) - 1, Number(day));
+  }
+
+  for (const format of ["d MMMM yyyy", "d MMM yyyy"]) {
+    const parsed = parse(trimmed, format, new Date(0));
+
+    if (isValid(parsed)) {
+      return parsed.getTime();
+    }
+  }
+
+  const parsed = new Date(trimmed);
+
+  return Number.isNaN(parsed.getTime())
+    ? Number.NEGATIVE_INFINITY
+    : parsed.getTime();
+}
+
+function parseExperienceEndDate(item: Experience): number {
+  return isCurrentExperience(item)
+    ? Number.POSITIVE_INFINITY
+    : parseExperienceDate(item.endDate);
+}
+
+function sortByReverseChronology(items: Experience[]): Experience[] {
+  return items
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => {
+      const aIsCurrent = isCurrentExperience(a.item);
+      const bIsCurrent = isCurrentExperience(b.item);
+
+      if (aIsCurrent !== bIsCurrent) {
+        return aIsCurrent ? -1 : 1;
+      }
+
+      const startDateComparison =
+        parseExperienceDate(b.item.startDate) -
+        parseExperienceDate(a.item.startDate);
+
+      if (startDateComparison !== 0) {
+        return startDateComparison;
+      }
+
+      const endDateComparison =
+        parseExperienceEndDate(b.item) - parseExperienceEndDate(a.item);
+
+      if (endDateComparison !== 0) {
+        return endDateComparison;
+      }
+
+      return a.index - b.index;
+    })
+    .map(({ item }) => item);
+}
+
 export async function getAllExperience(options?: {
   includeUnpublished?: boolean;
 }): Promise<Experience[]> {
@@ -62,9 +135,8 @@ export async function getAllExperience(options?: {
     markdownFiles.map((filename) => parseExperience(filename)),
   );
 
-  return sortByOrderThenName(
+  return sortByReverseChronology(
     filterPublished(items, options?.includeUnpublished),
-    (item) => item.role,
   );
 }
 
