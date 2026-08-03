@@ -1,23 +1,28 @@
-import React from "react";
 import PaddedContainer from "@/components/global/PaddedContainer";
 import FullWidthContainer from "@/components/global/FullWidthContainer";
+import { getExperienceCards } from "@/lib/content/experience";
+import { getSiteSettings } from "@/lib/content/settings";
 
 import JobCard from "./JobCard";
-import { JOBS_DATA } from "@/data";
 
-const page = () => {
+const page = async () => {
+  const [site, jobs] = await Promise.all([
+    getSiteSettings(),
+    getExperienceCards(),
+  ]);
+
   return (
     <PaddedContainer>
       <FullWidthContainer>
         <div className="flex flex-col gap-2">
-          <h1 className="text-5xl">Experience</h1>
+          <h1 className="text-5xl">{site.experiencePageTitle}</h1>
           <p className="text-lg text-muted-foreground/90">
-            A detailed look into my employment history
+            {site.experiencePageDescription}
           </p>
         </div>
         <div className="mt-12">
-          {JOBS_DATA.map((d, i) => (
-            <JobCard {...d} key={i} />
+          {jobs.map((job) => (
+            <JobCard {...job} key={`${job.role}-${job.startDate}`} />
           ))}
         </div>
       </FullWidthContainer>

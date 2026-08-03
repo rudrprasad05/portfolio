@@ -1,45 +1,33 @@
-"use client";
-
-import { GetAllPosts } from "@/actions/posts";
 import FullWidthContainer from "@/components/global/FullWidthContainer";
 import PaddedContainer from "@/components/global/PaddedContainer";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Post, PostCategory } from "@/types";
-import React, { useEffect, useState } from "react";
+import { getAllReads } from "@/lib/content/reads";
+import { getSiteSettings } from "@/lib/content/settings";
+import Link from "next/link";
 
-const Page = () => {
-  const [posts, setPosts] = useState<Post[] | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchPosts = async () => {
-      const postsData = await GetAllPosts();
-      setPosts(postsData);
-      setLoading(false);
-    };
-
-    fetchPosts();
-  }, []);
+const Page = async () => {
+  const [site, reads] = await Promise.all([getSiteSettings(), getAllReads()]);
 
   return (
     <PaddedContainer>
       <FullWidthContainer>
         <div className="flex flex-col gap-2">
-          <h1 className="text-5xl">Devlog</h1>
+          <h1 className="text-5xl">{site.devlogPageTitle}</h1>
           <p className="text-lg text-muted-foreground/90">
-            A detailed look into my employment history
+            {site.devlogPageDescription}
           </p>
         </div>
         <div className="mt-6">
-          {loading ? (
-            <Skeleton className="w-full h-48" />
-          ) : (
-            posts?.map((p) => (
-              <div key={p.id} className="py-2">
-                {p.title}
-              </div>
-            ))
-          )}
+          {reads.map((read) => {
+            const content = <div className="py-2">{read.title}</div>;
+
+            return read.externalUrl ? (
+              <Link key={read.slug} href={read.externalUrl} target="_blank">
+                {content}
+              </Link>
+            ) : (
+              <div key={read.slug}>{content}</div>
+            );
+          })}
         </div>
       </FullWidthContainer>
     </PaddedContainer>

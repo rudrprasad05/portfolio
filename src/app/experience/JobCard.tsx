@@ -1,13 +1,31 @@
-import { TJobData } from "@/types";
-import { format } from "date-fns";
+import { getTechnologyIcon } from "@/components/icons/content-icons";
+import type { ExperienceCardContent } from "@/types/content";
+import { format, parse } from "date-fns";
 import { Calendar, Clock } from "lucide-react";
-import React from "react";
 
-const JobCard = (props: TJobData) => {
-  const { time, startDate, endDate, jobTitle, location, tech, describtion } =
-    props;
-  const formattedStartDate = format(startDate, "dd/MM/yyyy");
-  const formattedEndDate = format(endDate, "dd/MM/yyyy");
+function formatExperienceDate(date: string): string {
+  const parsed = parse(date, "d MMMM yyyy", new Date());
+
+  if (Number.isNaN(parsed.getTime())) {
+    return date;
+  }
+
+  return format(parsed, "dd/MM/yyyy");
+}
+
+const JobCard = (props: ExperienceCardContent) => {
+  const {
+    duration,
+    durationType,
+    startDate,
+    endDate,
+    role,
+    location,
+    technologies,
+    summary,
+  } = props;
+  const formattedStartDate = formatExperienceDate(startDate);
+  const formattedEndDate = formatExperienceDate(endDate);
 
   return (
     <div className="mb-8">
@@ -20,16 +38,16 @@ const JobCard = (props: TJobData) => {
         </div>
         <div className="flex gap-2 items-center">
           <Clock className="w-4 h-4" />
-          <span>{time.duration}</span>
-          <span className="lowercase">{time.type}</span>
+          <span>{duration}</span>
+          <span className="lowercase">{durationType}</span>
         </div>
       </div>
       <div className="flex flex-col gap-4 mt-2">
-        <div className="text-2xl capitalize">{jobTitle}</div>
+        <div className="text-2xl capitalize">{role}</div>
         <div className="">
           <h2 className="text-muted-foreground/70 text-xs">Description</h2>
           <p className="text-secondary-foreground/80 text-justify text-sm">
-            {describtion}
+            {summary}
           </p>
         </div>
         <div>
@@ -41,21 +59,23 @@ const JobCard = (props: TJobData) => {
         <div className="">
           <h2 className="text-muted-foreground/70 text-xs">Tech Stack</h2>
           <div className="flex gap-4 mt-2">
-            {tech.map((t, i) => (
+            {technologies.map((t) => {
+              const Icon = getTechnologyIcon(t.icon);
+
+              return (
               <div
-                key={i}
+                key={t.name}
                 className="transition flex-col justify-center flex gap-2 items-center"
               >
                 <div className="transition w-8 h-8">
-                  {React.cloneElement(t.icon, {
-                    className: "w-8 h-8",
-                  })}
+                  <Icon className="w-8 h-8" />
                 </div>
                 <p className="text-xs text-muted-foreground text-center">
                   {t.name}
                 </p>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

@@ -1,10 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
-  experimental: {
-    outputStandalone: true,
+  //   output: "export",
+  images: {
+    unoptimized: true,
   },
-  output: "standalone",
 };
 
 export default nextConfig;

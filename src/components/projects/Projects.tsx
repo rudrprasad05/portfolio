@@ -1,21 +1,25 @@
-import React from "react";
+import type { ProjectCardContent } from "@/types/content";
 
 import ProjectCard from "./ProjectCard";
-import { PROJECT_DATA } from "@/data";
 
-const Projects = () => {
+const Projects = ({
+  projects,
+  title,
+  description,
+}: {
+  projects: ProjectCardContent[];
+  title: string;
+  description: string;
+}) => {
   return (
     <div className="mt-16">
       <div className="mb-6">
-        <h2 className="">Projects</h2>
-        <p className="text-muted-foreground/70">
-          A comprehensive list of projects I&apos;ve done over the years,
-          including open source and freelance systems
-        </p>
+        <h2 className="">{title}</h2>
+        <p className="text-muted-foreground/70">{description}</p>
       </div>
       <div className="grid grid-cols-2 gap-6 ">
-        {PROJECT_DATA.map((d, i) => (
-          <ProjectCard key={i} {...d} />
+        {projects.map((project) => (
+          <ProjectCard key={project.title} {...project} />
         ))}
       </div>
     </div>

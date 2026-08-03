@@ -3,7 +3,6 @@
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -12,27 +11,16 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import {
-  Book,
-  Briefcase,
-  Code,
-  Compass,
-  FileText,
-  Folder,
-  Info,
-  Layers,
-  LogIn,
-} from "lucide-react";
+import { Book, Briefcase, Compass, Folder, Layers } from "lucide-react";
 import Image from "next/image";
-import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 
+import { getSocialIcon } from "@/components/icons/content-icons";
+import { cn } from "@/lib/utils";
+import type { ProfileSettings, SocialLink } from "@/types/content";
+import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import clsx from "clsx";
-import { Button } from "@/components/ui/button";
-import { ReactNode, useEffect } from "react";
-import { useSession } from "@/hooks/useSessionContext";
-import { cn } from "@/lib/utils";
+import { ReactNode } from "react";
 
 type GroupItemType = {
   title: string;
@@ -45,7 +33,7 @@ type GroupType = {
   items: GroupItemType[];
 };
 
-const groups: GroupType[] = [
+const navigationGroups: GroupType[] = [
   {
     groupName: null,
     items: [
@@ -88,7 +76,6 @@ const groups: GroupType[] = [
         title: "Reads",
         icon: <Book />,
         slug: "/reads",
-        disabled: true,
       },
       {
         title: "Tech Stack",
@@ -99,29 +86,42 @@ const groups: GroupType[] = [
   },
   {
     groupName: "Socials",
-    items: [
-      {
-        title: "Instagram",
-        icon: <FaInstagram />,
-        slug: "https://www.instagram.com/not_rudr",
-      },
-      {
-        title: "Linkdin",
-        icon: <FaLinkedin />,
-        slug: "https://www.linkedin.com/in/rudr-prasad",
-      },
-      {
-        title: "Github",
-        icon: <FaGithub />,
-        slug: "https://github.com/rudrprasad05",
-      },
-    ],
+    items: [],
   },
 ];
 
-export function SideNavBar() {
+function createGroups(socials: SocialLink[]): GroupType[] {
+  return navigationGroups.map((group) => {
+    if (group.groupName !== "Socials") {
+      return group;
+    }
+
+    return {
+      ...group,
+      items: socials
+        .filter((social) => social.visible)
+        .map((social) => {
+          const Icon = getSocialIcon(social.icon);
+
+          return {
+            title: social.label,
+            icon: <Icon />,
+            slug: social.url,
+          };
+        }),
+    };
+  });
+}
+
+export function SideNavBar({
+  profile,
+  socials,
+}: {
+  profile: ProfileSettings;
+  socials: SocialLink[];
+}) {
   const pathname = usePathname();
-  const { session, logout } = useSession();
+  const groups = createGroups(socials);
 
   return (
     <Sidebar>
@@ -129,16 +129,16 @@ export function SideNavBar() {
         <div className="flex gap-4 items-center">
           <div className="w-10 h-10">
             <Image
-              src={"/images/rudr-img.jpg"}
+              src={profile.profileImage}
               height={50}
               width={50}
-              alt="rudr image"
+              alt={`${profile.name} image`}
               className="w-full object-cover h-full aspect-square rounded-full"
             />
           </div>
           <div className="flex flex-col">
-            <h3 className="bold font-extrabold">Rudr Prasad</h3>
-            <h5>Software Developer</h5>
+            <h3 className="bold font-extrabold">{profile.name}</h3>
+            <h5>{profile.headline}</h5>
           </div>
         </div>
       </SidebarHeader>
@@ -154,7 +154,7 @@ export function SideNavBar() {
                   <SidebarMenuItem
                     className={clsx(
                       `rounded-md`,
-                      pathname == project.slug ? "bg-muted" : "bg-none"
+                      pathname == project.slug ? "bg-muted" : "bg-none",
                     )}
                     key={project.title}
                   >
@@ -165,7 +165,7 @@ export function SideNavBar() {
                           "text-lg",
                           project.disabled
                             ? "cursor-not-allowed"
-                            : "cursor-pointer"
+                            : "cursor-pointer",
                         )}
                         href={project.disabled ? "#" : project.slug}
                       >
@@ -181,14 +181,6 @@ export function SideNavBar() {
         ))}
         <SidebarGroup />
       </SidebarContent>
-      <SidebarFooter className="px-4">
-        {!session && (
-          <Link href={"/auth/login"}>
-            <LogIn />
-          </Link>
-        )}
-        {session && <Button onClick={logout}>Logout</Button>}
-      </SidebarFooter>
     </Sidebar>
   );
 }
