@@ -15,12 +15,12 @@ const page = async () => {
     <PaddedContainer>
       <FullWidthContainer>
         <div className="flex flex-col gap-2">
-          <h1 className="text-5xl">{site.experiencePageTitle}</h1>
-          <p className="text-lg text-muted-foreground/90">
+          <h1 className="text-3xl md:text-5xl">{site.experiencePageTitle}</h1>
+          <p className="text-base md:text-lg text-muted-foreground/90">
             {site.experiencePageDescription}
           </p>
         </div>
-        <div className="mt-12">
+        <div className="mt-8 md:mt-12">
           {jobs.map((job) => (
             <JobCard {...job} key={`${job.role}-${job.startDate}`} />
           ))}

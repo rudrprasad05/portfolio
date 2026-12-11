@@ -25,8 +25,8 @@ export default function Header({
   return (
     <FullWidthContainer>
       <div className="flex flex-col gap-2">
-        <h1 className="text-5xl">{profile.heroGreeting}</h1>
-        <h1 className="text-4xl">
+        <h1 className="text-3xl md:text-5xl">{profile.heroGreeting}</h1>
+        <h1 className="text-2xl md:text-4xl">
           {profile.heroPrefix}{" "}
           <span className="text-muted-foreground">{profile.heroHighlight}</span>{" "}
           {profile.heroSuffix}

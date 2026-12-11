@@ -5,7 +5,7 @@ interface props {
 }
 
 const LayoutContainer: React.FC<props> = ({ children }) => {
-  return <div className="w-full flex overflow-scroll">{children}</div>;
+  return <div className="w-full min-w-0 flex overflow-x-clip">{children}</div>;
 };
 
 export default LayoutContainer;

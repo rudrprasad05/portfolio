@@ -12,6 +12,8 @@ import { Suspense } from "react";
 import { Loader2 } from "lucide-react";
 
 import LayoutContainer from "./LayoutContainer";
+import { BottomNavBar } from "./BottomNavBar";
+import { MobileTopBar } from "./MobileTopBar";
 import { SideNavBar } from "./SideNavBar";
 import ThemeSwitcherOneClick from "@/app/theme/ThemeSwitcherOneClick";
 
@@ -27,7 +29,7 @@ export default function AppShell({
 }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-      <body className={`flex items-center`}>
+      <body className="flex items-center">
         <Suspense
           fallback={
             <LayoutContainer>
@@ -42,10 +44,15 @@ export default function AppShell({
             <SideNavBar profile={profile} socials={socials.links} />
             <Toaster />
             <LayoutContainer>
-              <SidebarTrigger />
+              <SidebarTrigger className="hidden md:inline-flex" />
               {/* <Analytics /> */}
               <ThemeSwitcherOneClick seeName={false} />
-              {children}
+              {/* md:contents keeps the desktop DOM layout identical */}
+              <div className="flex min-w-0 grow flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:contents">
+                <MobileTopBar profile={profile} />
+                {children}
+              </div>
+              <BottomNavBar socials={socials.links} />
             </LayoutContainer>
           </SidebarProvider>
         </Suspense>

@@ -1,3 +1,4 @@
+import CmsImage from "@/components/global/CmsImage";
 import type { ReadCardContent } from "@/types/content";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -32,20 +33,20 @@ const ReadCard = (read: ReadCardContent) => {
     <article className="mb-8 border-b border-muted-foreground/20 pb-8">
       <Link
         href={`/reads/${read.slug}`}
-        className="group flex flex-col gap-6 md:flex-row md:items-start"
+        className="group flex flex-col gap-4 rounded-lg outline-none transition-transform focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] motion-reduce:transition-none md:flex-row md:items-start md:gap-6"
       >
         {read.coverImage && (
-          <div className="h-52 w-full overflow-hidden rounded-lg md:h-48 md:w-72 md:shrink-0">
-            <img
-              src={read.coverImage}
-              className="h-full w-full object-cover transition group-hover:scale-[1.02]"
-              alt={read.title}
-            />
-          </div>
+          <CmsImage
+            src={read.coverImage}
+            alt={read.title}
+            sizes="(max-width: 768px) 100vw, 288px"
+            className="h-48 w-full rounded-lg md:h-48 md:w-72 md:shrink-0"
+            imgClassName="transition group-hover:scale-[1.02]"
+          />
         )}
-        <div className="w-full">
+        <div className="w-full min-w-0">
           <div className="flex items-start justify-between gap-4">
-            <h2 className="text-xl">{read.title}</h2>
+            <h2 className="text-xl break-words">{read.title}</h2>
             <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-muted-foreground/70 transition group-hover:text-foreground" />
           </div>
           {meta.length > 0 && (

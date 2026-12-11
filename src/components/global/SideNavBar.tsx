@@ -11,7 +11,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { Book, Briefcase, Compass, Folder, Layers } from "lucide-react";
+import type { ComponentType } from "react";
 import Image from "next/image";
 
 import { getSocialIcon } from "@/components/icons/content-icons";
@@ -20,97 +20,34 @@ import type { ProfileSettings, SocialLink } from "@/types/content";
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ReactNode } from "react";
+import { navigationGroups, visibleSocials } from "@/lib/navigation";
 
-type GroupItemType = {
+type SidebarItem = {
   title: string;
-  icon: ReactNode;
+  Icon: ComponentType<{ className?: string }>;
   slug: string;
-  disabled?: boolean;
 };
-type GroupType = {
+type SidebarGroupType = {
   groupName: string | null;
-  items: GroupItemType[];
+  items: SidebarItem[];
 };
 
-const navigationGroups: GroupType[] = [
-  {
-    groupName: null,
-    items: [
-      {
-        title: "Explore",
-        icon: <Compass />,
-        slug: "/",
-      },
-      {
-        title: "Experience",
-        icon: <Briefcase />,
-        slug: "/experience",
-      },
-      {
-        title: "Projects",
-        icon: <Folder />,
-        slug: "/projects",
-      },
-      //   {
-      //     title: "Resume",
-      //     icon: <FileText />,
-      //     slug: "/resume",
-      //   },
-      //   {
-      //     title: "About",
-      //     icon: <Info />,
-      //     slug: "/about",
-      //   },
-    ],
-  },
-  {
-    groupName: "Resources",
-    items: [
-      //   {
-      //     title: "Devlog",
-      //     icon: <Code />,
-      //     slug: "/devlog",
-      //   },
-      {
-        title: "Reads",
-        icon: <Book />,
-        slug: "/reads",
-      },
-      {
-        title: "Tech Stack",
-        icon: <Layers />,
-        slug: "/techstack",
-      },
-    ],
-  },
-  {
+function createGroups(socials: SocialLink[]): SidebarGroupType[] {
+  const groups: SidebarGroupType[] = navigationGroups.map((g) => ({
+    groupName: g.groupName,
+    items: g.items.map((i) => ({ title: i.title, Icon: i.icon, slug: i.slug })),
+  }));
+
+  groups.push({
     groupName: "Socials",
-    items: [],
-  },
-];
-
-function createGroups(socials: SocialLink[]): GroupType[] {
-  return navigationGroups.map((group) => {
-    if (group.groupName !== "Socials") {
-      return group;
-    }
-
-    return {
-      ...group,
-      items: socials
-        .filter((social) => social.visible)
-        .map((social) => {
-          const Icon = getSocialIcon(social.icon);
-
-          return {
-            title: social.label,
-            icon: <Icon />,
-            slug: social.url,
-          };
-        }),
-    };
+    items: visibleSocials(socials).map((social) => ({
+      title: social.label,
+      Icon: getSocialIcon(social.icon),
+      slug: social.url,
+    })),
   });
+
+  return groups;
 }
 
 export function SideNavBar({
@@ -143,14 +80,14 @@ export function SideNavBar({
         </div>
       </SidebarHeader>
       <SidebarContent className="p-2">
-        {groups.map((g: GroupType) => (
+        {groups.map((g) => (
           <SidebarGroup key={g.groupName}>
             {g.groupName && (
               <SidebarGroupLabel className="">{g.groupName}</SidebarGroupLabel>
             )}
             <SidebarGroupContent>
               <SidebarMenu>
-                {g.items.map((project: GroupItemType) => (
+                {g.items.map((project) => (
                   <SidebarMenuItem
                     className={clsx(
                       `rounded-md`,
@@ -162,14 +99,11 @@ export function SideNavBar({
                       <Link
                         target={g.groupName == "Socials" ? "_blank" : undefined}
                         className={cn(
-                          "text-lg",
-                          project.disabled
-                            ? "cursor-not-allowed"
-                            : "cursor-pointer",
+                          "text-lg cursor-pointer",
                         )}
-                        href={project.disabled ? "#" : project.slug}
+                        href={project.slug}
                       >
-                        {project.icon}
+                        <project.Icon />
                         <span>{project.title}</span>
                       </Link>
                     </SidebarMenuButton>

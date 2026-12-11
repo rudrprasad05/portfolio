@@ -1,3 +1,4 @@
+import CmsImage from "@/components/global/CmsImage";
 import FullWidthContainer from "@/components/global/FullWidthContainer";
 import PaddedContainer from "@/components/global/PaddedContainer";
 import {
@@ -73,23 +74,23 @@ const ReadPage = async ({ params }: ReadPageProps) => {
   return (
     <PaddedContainer>
       <FullWidthContainer>
-        <article className="mx-auto max-w-3xl">
+        <article className="mx-auto max-w-3xl min-w-0 [overflow-wrap:anywhere]">
           <Link
             href="/reads"
-            className="mb-10 inline-flex items-center gap-2 text-sm text-muted-foreground/70 transition hover:text-foreground"
+            className="mb-10 hidden md:inline-flex items-center gap-2 text-sm text-muted-foreground/70 transition hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" />
             Reads
           </Link>
 
           <header>
-            <h1 className="text-5xl">{read.title}</h1>
+            <h1 className="text-3xl md:text-5xl">{read.title}</h1>
             {meta.length > 0 && (
               <div className="mt-4 text-sm text-muted-foreground/60">
                 {meta.join(" / ")}
               </div>
             )}
-            <p className="mt-6 text-lg text-muted-foreground/90">
+            <p className="mt-4 md:mt-6 text-base md:text-lg text-muted-foreground/90">
               {read.excerpt}
             </p>
             {read.tags.length > 0 && (
@@ -105,27 +106,27 @@ const ReadPage = async ({ params }: ReadPageProps) => {
               </div>
             )}
             {read.coverImage && (
-              <div className="mt-10 h-80 w-full overflow-hidden rounded-lg">
-                <img
-                  src={read.coverImage}
-                  className="h-full w-full object-cover"
-                  alt={read.title}
-                />
-              </div>
+              <CmsImage
+                src={read.coverImage}
+                alt={read.title}
+                sizes="(max-width: 768px) 100vw, 768px"
+                priority
+                className="mt-6 h-52 w-full rounded-lg md:mt-10 md:h-80"
+              />
             )}
           </header>
 
           {read.content && (
-            <div className="mt-10 space-y-5 leading-7 text-muted-foreground/90">
+            <div className="mt-8 md:mt-10 space-y-5 text-base leading-7 text-muted-foreground/90">
               <ReactMarkdown
                 components={{
                   h1: ({ children }) => (
-                    <h2 className="pt-4 text-3xl text-foreground">
+                    <h2 className="pt-4 text-2xl md:text-3xl text-foreground">
                       {children}
                     </h2>
                   ),
                   h2: ({ children }) => (
-                    <h2 className="pt-4 text-2xl text-foreground">
+                    <h2 className="pt-4 text-xl md:text-2xl text-foreground">
                       {children}
                     </h2>
                   ),
@@ -149,15 +150,20 @@ const ReadPage = async ({ params }: ReadPageProps) => {
                     </a>
                   ),
                   ul: ({ children }) => (
-                    <ul className="ml-6 list-disc space-y-2">{children}</ul>
+                    <ul className="ml-5 list-disc space-y-2">{children}</ul>
                   ),
                   ol: ({ children }) => (
-                    <ol className="ml-6 list-decimal space-y-2">{children}</ol>
+                    <ol className="ml-5 list-decimal space-y-2">{children}</ol>
                   ),
                   blockquote: ({ children }) => (
                     <blockquote className="border-l border-muted-foreground/30 pl-4 italic">
                       {children}
                     </blockquote>
+                  ),
+                  pre: ({ children }) => (
+                    <pre className="max-w-full overflow-x-auto rounded-lg bg-muted p-4 text-sm [overflow-wrap:normal] [&>code]:bg-transparent [&>code]:p-0">
+                      {children}
+                    </pre>
                   ),
                   code: ({ children }) => (
                     <code className="rounded-md bg-muted px-1.5 py-0.5 text-sm text-foreground">
@@ -165,10 +171,11 @@ const ReadPage = async ({ params }: ReadPageProps) => {
                     </code>
                   ),
                   img: ({ src, alt }) => (
+                    // eslint-disable-next-line @next/next/no-img-element -- markdown images have unknown dimensions
                     <img
                       src={src}
                       alt={alt ?? ""}
-                      className="w-full rounded-lg object-cover"
+                      className="h-auto max-w-full rounded-lg"
                     />
                   ),
                 }}
