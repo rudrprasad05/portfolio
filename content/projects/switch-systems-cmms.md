@@ -12,7 +12,7 @@ technologies:
   - Next.js
   - PostgreSQL
   - Docker
-coverImage: /uploads/projects/screenshot-from-2026-07-24-11-30-55.png
+coverImage: /uploads/screenshot-from-2026-12-11-18-32-07.png
 githubUrl: ""
 liveUrl: ""
 ---
